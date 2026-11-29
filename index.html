@@ -198,20 +198,13 @@ async function sync(){try{await auth();const p=await getFolder(),rf=await getFol
 /* ---------- image + AI ---------- */
 function shrink(file,max=1100,q=.7){return new Promise(ok=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};im.src=URL.createObjectURL(file)})}
 let orig=null,scanImg=null,thumb='',dim=[0,0];
-async function picked(f){if(!f)return;orig=f;scanImg=await shrink(f,1400,.8);thumb=await shrink(f,160,.6);const u=URL.createObjectURL(f);$('prev').src=u;$('prev').style.display='block';$('bScan').style.display='block';
+async function picked(f){if(!f)return;orig=f;scanImg=await shrink(f,1000,.7);thumb=await shrink(f,160,.6);const u=URL.createObjectURL(f);$('prev').src=u;$('prev').style.display='block';$('bScan').style.display='block';
  const im=new Image();im.onload=()=>dim=[im.naturalWidth,im.naturalHeight];im.src=u;scan()}
 async function scan(){if(!scanImg)return toast(t('need'));if(!cfg.gem){toast(t('nokey'));return $('mSet').classList.add('on')}
- $('scanSt').textContent=t('scanning');
- try{const prompt='This is a mobile top-up / money transfer receipt or screenshot. Extract JSON only: {"phone": digits of the recipient number or account, "operator": Singapore telco (Singtel, StarHub, M1, SIMBA, Circles.Life, GOMO, Giga, MyRepublic) or payment service name, "plan": plan type if shown (e.g. Hi, Ultimate Plan, Prepaid, Tourist) else "", "amount": number only, "datetime": "YYYY-MM-DDTHH:MM" 24h or empty string}. For transfer detail screens, phone = the Destination / recipient number (not the Source), amount = the transaction amount shown (positive number), datetime = Transaction Date. Use empty string if unknown.';
-  let j,r,err;for(const m of ['gemini-3.8-flash','gemini-flash-latest']){
-   r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+cfg.gem,{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:scanImg.split(',')[1]}}]}],generationConfig:{responseMimeType:'application/json'}})});
-   j=await r.json();if(r.ok)break;err=j.error?.message||r.status}
-  if(!r.ok)throw new Error(err);
-  const d=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,''));
-  if(d.phone)$('phone').value=d.phone;if(d.operator)$('op').value=d.operator+(d.plan?' '+d.plan:'');if(d.amount)$('amt').value=d.amount;
-  if(d.datetime)$('dt').value=String(d.datetime).slice(0,16);$('scanSt').textContent=t('scanned')}
- catch(e){$('scanSt').textContent=t('scanErr')+e.message}}
+ const el=$('scanSt'),t0=Date.now(),iv=setInterval(()=>el.textContent=t('scanning')+' '+Math.round((Date.now()-t0)/1000)+'s '+aiNote,400);
+ try{const d=await ai(scanImg);if(d.phone)$('phone').value=d.phone;if(d.operator)$('op').value=d.operator+(d.plan?' '+d.plan:'');if(d.amount)$('amt').value=d.amount;if(d.datetime)$('dt').value=String(d.datetime).slice(0,16);
+  el.textContent=t('scanned')+' ('+((Date.now()-t0)/1000).toFixed(1)+'s)'}
+ catch(e){el.textContent=t('scanErr')+e.message}finally{clearInterval(iv)}}
 const nowLocal=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 async function save(){if(!orig)return toast(t('need'));
  const now=Date.now(),r={id:now+'',created:now,expires:now+TTL,blob:orig,name:orig.name||'photo.jpg',mime:orig.type||'image/jpeg',size:orig.size,thumb,w:dim[0],h:dim[1],phone:$('phone').value.trim(),op:$('op').value.trim(),amt:$('amt').value,dt:$('dt').value||nowLocal(),note:$('note').value.trim(),status:'local'};
@@ -292,17 +285,24 @@ function gen(){const c=$('rpl').value==='Custom…';$('rpc').style.display=c?'bl
  $('rtx').value=[p,a>0?'$'+(a%1?a.toFixed(2):a):'',p&&p!=='Top-up'?'plan':''].filter(Boolean).join(' ')}
 $('rop').innerHTML=Object.keys(SG).map(k=>`<option>${k}</option>`).join('');fillPlans();
 /* AI fill for receipts (photo is only read, never stored) */
-async function ai(img){const prompt='This is a mobile top-up / money transfer receipt or screenshot. Extract JSON only: {"phone": recipient/destination number or account (digits), "name": customer name if shown else "", "operator": Singapore telco (Singtel, StarHub, M1, SIMBA, Circles.Life, GOMO, Giga, MyRepublic) or other name, "plan": plan type shown (e.g. Hi, Ultimate Plan, Prepaid, Tourist, Top-up) else "", "amount": positive number only, "datetime": "YYYY-MM-DDTHH:MM" or ""}. Use empty string if unknown.';
- let r,j,err;for(const m of ['gemini-3.8-flash','gemini-flash-latest']){
-  r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+cfg.gem,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}}]}],generationConfig:{responseMimeType:'application/json'}})});
-  j=await r.json();if(r.ok)break;err=j.error?.message||r.status}
- if(!r.ok)throw new Error(err);return JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,''))}
+let aiNote='';
+async function ai(img){const prompt='Mobile top-up / money transfer receipt or screenshot. Return JSON only: {"phone": recipient/destination number or account (digits), "name": customer name or "", "operator": Singapore telco (Singtel, StarHub, M1, Simba, Circles.Life, GOMO, Giga, MyRepublic) or other name, "plan": plan type shown (e.g. Hi, Ultimate Plan, Prepaid, Tourist, Top-up) or "", "amount": positive number, "datetime": "YYYY-MM-DDTHH:MM" or ""}. Unknown = "".';
+ const body=th=>JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}}]}],generationConfig:{responseMimeType:'application/json',temperature:0,...(th?{thinkingConfig:{thinkingBudget:0}}:{})}});
+ const combos=[];if(localStorage.gm2)combos.push(localStorage.gm2.split('|'));
+ for(const m of ['gemini-flash-lite-latest','gemini-flash-latest','gemini-3.8-flash'])for(const th of ['1','0'])if(!combos.some(c=>c[0]===m&&c[1]===th))combos.push([m,th]);
+ let err='';for(const[m,th]of combos){aiNote=m;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
+  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+cfg.gem,{method:'POST',headers:{'Content-Type':'application/json'},body:body(th==='1'),signal:ac.signal}),j=await r.json();clearTimeout(to);
+   if(r.ok){localStorage.gm2=m+'|'+th;return JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,''))}
+   err=m+': '+(j.error?.message||r.status);if(r.status===400&&/key|API_KEY/i.test(err))break}
+  catch(e){clearTimeout(to);err=m+': '+(e.name==='AbortError'?'timeout 12s':e.message);if(localStorage.gm2&&localStorage.gm2.startsWith(m))localStorage.removeItem('gm2')}}
+ throw new Error(err)}
 async function rscan(f){if(!f)return;if(!cfg.gem){toast(t('nokey'));return $('mSet').classList.add('on')}
- $('rScanSt').textContent=t('scanning');
- try{const d=await ai(await shrink(f,1400,.8));if(d.phone)$('rph').value=d.phone;if(d.name)$('rcn').value=d.name;const od=String(d.operator||'').toLowerCase();$('rop').value=Object.keys(SG).find(k=>od.includes(k.toLowerCase()))||'Other';fillPlans();
- if(d.plan){const p=[...$('rpl').options].find(x=>x.value.toLowerCase()===String(d.plan).toLowerCase());if(p)$('rpl').value=p.value;else{$('rpl').value='Custom…';$('rpc').value=d.plan}}
- if(d.amount)$('rpr').value=d.amount;calc();gen();$('rScanSt').textContent=t('scanned')}
- catch(e){$('rScanSt').textContent=t('scanErr')+e.message}}
+ const el=$('rScanSt'),t0=Date.now(),iv=setInterval(()=>el.textContent=t('scanning')+' '+Math.round((Date.now()-t0)/1000)+'s '+aiNote,400);
+ try{const d=await ai(await shrink(f,1000,.7));if(d.phone)$('rph').value=d.phone;if(d.name)$('rcn').value=d.name;
+  const od=String(d.operator||'').toLowerCase();$('rop').value=Object.keys(SG).find(k=>od.includes(k.toLowerCase()))||'Other';fillPlans();
+  if(d.plan){const p=[...$('rpl').options].find(x=>x.value.toLowerCase()===String(d.plan).toLowerCase());if(p)$('rpl').value=p.value;else{$('rpl').value='Custom…';$('rpc').value=d.plan}}
+  if(d.amount)$('rpr').value=d.amount;calc();gen();el.textContent=t('scanned')+' ('+((Date.now()-t0)/1000).toFixed(1)+'s)'}
+ catch(e){el.textContent=t('scanErr')+e.message}finally{clearInterval(iv)}}
 const rh=e=>{rscan(e.target.files[0]);e.target.value=''};
 $('bRCam').onclick=()=>$('rf').click();$('bRUp').onclick=()=>$('rf2').click();$('rf').onchange=rh;$('rf2').onchange=rh;
 /* ---------- wiring ---------- */
