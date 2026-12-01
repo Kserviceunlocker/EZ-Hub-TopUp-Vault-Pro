@@ -49,6 +49,10 @@ textarea{width:100%;background:#0a0a0a;border:1px solid var(--bd);border-radius:
 .paper .pr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;align-items:baseline}.paper .pr span{color:#5b6478}.paper .pr b{text-align:right}
 .paper .tb{display:flex;justify-content:space-between;align-items:center;background:#f0f3f8;border:2px solid #e3e8f0;border-radius:14px;padding:16px;margin-top:12px}.paper .tb span{font-weight:800}.paper .tb b{font-size:24px;color:#2f7d5b}
 .paper .pk{text-align:center;font-weight:800;margin-bottom:6px}.paper .pg{text-align:center;color:#99a1b3;font-size:11.5px}
+
+.itc{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:10px;background:#0a0a0a}
+.itH{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--ac)}.itH button{padding:4px 12px}
+.paper .pi{border-top:2px dashed #d3d9e2;margin-top:8px;padding-top:6px}.paper .pi small{color:#8892a6;font-size:11px;letter-spacing:1px}
 @media print{body>*:not(#mRc){display:none!important}#mRc{position:static;background:none;display:block;padding:0}#mRc>div{max-width:none;background:#fff;padding:0}.noprint{display:none!important}}
 </style></head><body>
 <header>
@@ -78,7 +82,7 @@ textarea{width:100%;background:#0a0a0a;border:1px solid var(--bd);border-radius:
   <label data-i="phone"></label><input id="phone" inputmode="tel">
   <label data-i="op"></label>
   <input id="op" list="ops" placeholder="Singtel Hi / StarHub / M1 / SIMBA…">
-  <datalist id="ops"><option>Singtel Hi<option>Singtel Ultimate Plan<option>StarHub Prepaid<option>M1 Prepaid<option>SIMBA<option>Circles.Life<option>GOMO<option>Giga<option>MyRepublic</datalist>
+  <datalist id="ops"><option>Singtel Hi<option>Singtel Ultimate Plan<option>StarHub Prepaid<option>M1 Prepaid<option>SIMBA<option>Circles.Life<option>GOMO<option>Giga<option>MyRepublic<option>Eight Telecom</datalist>
   <div class="row"><div><label data-i="amt"></label><input id="amt" type="number" step="0.01" inputmode="decimal"></div>
   <div><label data-i="dt"></label><input id="dt" type="datetime-local"></div></div>
   <label data-i="note"></label><input id="note">
@@ -95,17 +99,13 @@ textarea{width:100%;background:#0a0a0a;border:1px solid var(--bd);border-radius:
 <div id="tabR" style="display:none">
  <div class="card"><h2>🧾 <span data-i="rNew"></span></h2>
   <div class="rn"><span id="rno">…</span><button id="bRnd" class="p" style="flex:0;white-space:nowrap">NEW RANDOM #</button></div>
-  <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rf2" accept="image/*" hidden>
+  <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rf2" accept="image/*" multiple hidden>
   <div class="row"><button class="p" id="bRCam" data-i="cam"></button><button id="bRUp" data-i="up"></button></div>
   <div id="rScanSt" class="mu" style="margin:6px 0 10px"></div>
   <label data-i="cust"></label><input id="rcn">
   <label data-i="creator"></label><input id="rcr" value="EZ Hub" readonly>
-  <label data-i="phone"></label><input id="rph" inputmode="tel">
   <label data-i="device"></label><input id="rdv">
-  <label data-i="op"></label><select id="rop"></select>
-  <label data-i="plan"></label><select id="rpl"></select><input id="rpc" style="display:none" placeholder="Plan name">
-  <label data-i="txn"></label><input id="rtx">
-  <div class="row"><div><label data-i="qty"></label><input id="rqt" type="number" min="1" value="1" inputmode="numeric"></div><div><label data-i="price"></label><input id="rpr" type="number" step="0.01" inputmode="decimal"></div></div>
+  <div id="rits"></div><button id="bAddIt" style="width:100%;margin:2px 0 12px" data-i="addNum"></button>
   <label data-i="pay"></label><select id="rpm"><option>Cash</option><option>Bank Transfer</option><option>KBZPay</option><option>Wave Money</option><option>PayNow</option><option>Card</option></select>
   <div class="tot"><span data-i="total"></span>: <span id="rtot">0.00</span></div>
   <button class="p" id="bRSave" style="width:100%" data-i="rSave"></button>
@@ -114,7 +114,7 @@ textarea{width:100%;background:#0a0a0a;border:1px solid var(--bd);border-radius:
 </div>
 </div>
 </main>
-<footer><span data-i="dev"></span> <a href="http://facebook.com/kokokuu196" target="_blank" rel="noopener">@KoKoKuu</a><br>EZ-Hub TopUp Vault Pro <span style="opacity:.5">• v7</span></footer>
+<footer><span data-i="dev"></span> <a href="http://facebook.com/kokokuu196" target="_blank" rel="noopener">@KoKoKuu</a><br>EZ-Hub TopUp Vault Pro <span style="opacity:.5">• v8</span></footer>
 
 <div class="modal" id="mSet"><div>
  <h2 data-i="settings"></h2>
@@ -142,9 +142,9 @@ en:{sub:"90-day auto-delete • AES-GCM encrypted links",conn:"Connect Google Dr
 zh:{sub:"90天自动删除 • AES-GCM 加密链接",conn:"连接 Google 云端硬盘",sync:"同步",cap:"拍摄凭证",cam:"📷 相机",up:"🖼 上传",scan:"✨ AI 扫描并自动填写",phone:"手机号码 / 账号",op:"运营商",amt:"充值金额",dt:"日期和时间",note:"备注（可选）",save:"保存到保险库",vault:"凭证保险库",ret:"记录将在90天（3个月）后自动删除。",search:"搜索号码…",all:"全选",share:"分享加密链接",settings:"设置",setHelp:"请创建 Google Cloud OAuth 网页客户端 ID（启用 Drive API）和 Gemini API 密钥。密钥仅保存在本手机。",saveCfg:"保存",close:"关闭",linkT:"加密分享链接",linkD:"只有拥有完整链接的人才能解密。密钥保存在链接(#)中，不会发送到任何服务器。",copy:"复制链接",vTitle:"加密收据",dev:"开发者：",online:"已连接云端硬盘",local:"仅本地",none:"暂无记录",del:"删除",saved:"已保存 ✔",need:"请先添加照片",scanning:"AI 扫描中…",scanned:"AI 已填写，请核对 ✔",scanErr:"AI 扫描失败：",nokey:"请在 ⚙️ 添加 Gemini 密钥",nocid:"请在 ⚙️ 添加 Google 客户端 ID",copied:"已复制 ✔",sel:"请先选择记录",purged:"已自动删除过期记录：",decErr:"无法解密：链接无效、密钥错误或已过期。",dec:"解密中…",left:"天后删除",synced:"已同步 ✔",cfgSaved:"已保存 ✔",conf:"删除此记录？"},
 my:{sub:"၉၀ ရက်အလိုအလျောက်ဖျက် • AES-GCM လျှို့ဝှက်လင့်ခ်",conn:"Google Drive ချိတ်ဆက်ရန်",sync:"ချိန်ညှိ",cap:"အထောက်အထား ရိုက်ယူရန်",cam:"📷 ကင်မရာ",up:"🖼 ဓာတ်ပုံတင်",scan:"✨ AI စကင်ဖတ်၍ ဖြည့်ရန်",phone:"ဖုန်းနံပါတ် / အကောင့်",op:"အော်ပရေတာ",amt:"ငွေဖြည့်ပမာဏ",dt:"ရက်စွဲနှင့် အချိန်",note:"မှတ်ချက် (ရွေးချယ်)",save:"သိမ်းဆည်းရန်",vault:"အထောက်အထား သိုလှောင်ခန်း",ret:"မှတ်တမ်းများကို ၉၀ ရက် (၃ လ) အကြာတွင် အလိုအလျောက်ဖျက်ပါမည်။",search:"နံပါတ်ရှာရန်…",all:"အားလုံးရွေး",share:"E2EE လင့်ခ်မျှဝေ",settings:"ဆက်တင်",setHelp:"Google Cloud OAuth Web Client ID (Drive API ဖွင့်ထားရမည်) နှင့် Gemini API Key ကို ထည့်ပါ။ ဤဖုန်းတွင်သာ သိမ်းထားပါမည်။",saveCfg:"သိမ်းမည်",close:"ပိတ်မည်",linkT:"လျှို့ဝှက်မျှဝေလင့်ခ်",linkD:"လင့်ခ်အပြည့်အစုံရှိသူသာ ဖွင့်ကြည့်နိုင်သည်။ Key သည် လင့်ခ်(#)ထဲတွင်သာရှိပြီး ဆာဗာသို့ မပို့ပါ။",copy:"လင့်ခ်ကူးမည်",vTitle:"လျှို့ဝှက်ပြေစာ",dev:"ဖန်တီးသူ -",online:"Drive ချိတ်ဆက်ပြီး",local:"ဖုန်းထဲတွင်သာ",none:"မှတ်တမ်းမရှိသေးပါ",del:"ဖျက်မည်",saved:"သိမ်းပြီး ✔",need:"ဓာတ်ပုံအရင်ထည့်ပါ",scanning:"AI စကင်ဖတ်နေသည်…",scanned:"AI ဖြည့်ပြီး၊ စစ်ဆေးပါ ✔",scanErr:"AI စကင်မအောင်မြင်: ",nokey:"⚙️ တွင် Gemini Key ထည့်ပါ",nocid:"⚙️ တွင် Google Client ID ထည့်ပါ",copied:"ကူးပြီး ✔",sel:"မှတ်တမ်းအရင်ရွေးပါ",purged:"သက်တမ်းကုန်၍ ဖျက်ပြီး - ",decErr:"ဖွင့်မရပါ - လင့်ခ်မမှန်ပါ၊ key မှားနေသည် သို့မဟုတ် သက်တမ်းကုန်ပြီ။",dec:"ဖွင့်နေသည်…",left:"ရက်ကျန်",synced:"ချိန်ညှိပြီး ✔",cfgSaved:"သိမ်းပြီး ✔",conf:"ဤမှတ်တမ်းကို ဖျက်မလား?"}
 };
-Object.assign(T.en,{rNew:"New Receipt",cust:"Customer Name (optional)",device:"Device / Model",txn:"Details / Plan",qty:"Qty",price:"Unit price",pay:"Payment",total:"Total",rSave:"Save & Generate Receipt",rHist:"Receipt History",print:"Print",pdf:"Save PDF",rSaved:"Receipt saved ✔",rDup:"Could not get a unique number, try again",view:"View",upl:"Uploading original…",upErr:"Upload failed (retry via Sync): ",dl:"Download original",rNeed:"Enter plan details and price",rDate:"Date",today:"Today",soon:"Expiring ≤7d",rsearch:"Search receipt / customer…"});
-Object.assign(T.zh,{rNew:"新收据",cust:"客户姓名（可选）",device:"设备 / 型号",txn:"详情 / 套餐",qty:"数量",price:"单价",pay:"付款方式",total:"总计",rSave:"保存并生成收据",rHist:"收据记录",print:"打印",pdf:"保存 PDF",rSaved:"收据已保存 ✔",rDup:"无法生成唯一编号，请重试",view:"查看",upl:"正在上传原图…",upErr:"上传失败（可同步重试）：",dl:"下载原图",rNeed:"请填写套餐详情和价格",rDate:"日期",today:"今天",soon:"7天内到期",rsearch:"搜索收据 / 客户…"});
-Object.assign(T.my,{rNew:"ပြေစာအသစ်",cust:"ဖောက်သည်အမည် (မဖြည့်လည်းရ)",device:"ဖုန်း / မော်ဒယ်",txn:"အသေးစိတ် / ပလန်",qty:"အရေအတွက်",price:"ယူနစ်စျေး",pay:"ငွေပေးချေမှု",total:"စုစုပေါင်း",rSave:"သိမ်း၍ ပြေစာထုတ်ရန်",rHist:"ပြေစာမှတ်တမ်း",print:"ပရင့်",pdf:"PDF သိမ်း",rSaved:"ပြေစာသိမ်းပြီး ✔",rDup:"ထူးခြားသောနံပါတ် မရပါ၊ ထပ်ကြိုးစားပါ",view:"ကြည့်",upl:"မူရင်းဓာတ်ပုံ တင်နေသည်…",upErr:"တင်မရပါ (Sync ဖြင့် ပြန်ကြိုးစား): ",dl:"မူရင်း ဒေါင်းလုတ်",rNeed:"ပလန်အသေးစိတ်နှင့် စျေးနှုန်း ဖြည့်ပါ",rDate:"ရက်စွဲ",today:"ယနေ့",soon:"၇ ရက်အတွင်းကုန်",rsearch:"ပြေစာ / ဖောက်သည် ရှာရန်…"});
+Object.assign(T.en,{rNew:"New Receipt",cust:"Customer Name (optional)",device:"Device / Model",txn:"Details / Plan",qty:"Qty",price:"Unit price",pay:"Payment",total:"Total",rSave:"Save & Generate Receipt",rHist:"Receipt History",print:"Print",pdf:"Save PDF",rSaved:"Receipt saved ✔",rDup:"Could not get a unique number, try again",view:"View",upl:"Uploading original…",upErr:"Upload failed (retry via Sync): ",dl:"Download original",rNeed:"Each number needs a phone/account and an amount", addNum:"+ Add another number",rDate:"Date",today:"Today",soon:"Expiring ≤7d",rsearch:"Search receipt / customer…"});
+Object.assign(T.zh,{rNew:"新收据",cust:"客户姓名（可选）",device:"设备 / 型号",txn:"详情 / 套餐",qty:"数量",price:"单价",pay:"付款方式",total:"总计",rSave:"保存并生成收据",rHist:"收据记录",print:"打印",pdf:"保存 PDF",rSaved:"收据已保存 ✔",rDup:"无法生成唯一编号，请重试",view:"查看",upl:"正在上传原图…",upErr:"上传失败（可同步重试）：",dl:"下载原图",rNeed:"每个号码都需要填写号码和金额", addNum:"+ 添加号码",rDate:"日期",today:"今天",soon:"7天内到期",rsearch:"搜索收据 / 客户…"});
+Object.assign(T.my,{rNew:"ပြေစာအသစ်",cust:"ဖောက်သည်အမည် (မဖြည့်လည်းရ)",device:"ဖုန်း / မော်ဒယ်",txn:"အသေးစိတ် / ပလန်",qty:"အရေအတွက်",price:"ယူနစ်စျေး",pay:"ငွေပေးချေမှု",total:"စုစုပေါင်း",rSave:"သိမ်း၍ ပြေစာထုတ်ရန်",rHist:"ပြေစာမှတ်တမ်း",print:"ပရင့်",pdf:"PDF သိမ်း",rSaved:"ပြေစာသိမ်းပြီး ✔",rDup:"ထူးခြားသောနံပါတ် မရပါ၊ ထပ်ကြိုးစားပါ",view:"ကြည့်",upl:"မူရင်းဓာတ်ပုံ တင်နေသည်…",upErr:"တင်မရပါ (Sync ဖြင့် ပြန်ကြိုးစား): ",dl:"မူရင်း ဒေါင်းလုတ်",rNeed:"နံပါတ်တိုင်းတွင် ဖုန်းနံပါတ်နှင့် ပမာဏ လိုသည်", addNum:"+ နံပါတ်ထပ်ထည့်",rDate:"ရက်စွဲ",today:"ယနေ့",soon:"၇ ရက်အတွင်းကုန်",rsearch:"ပြေစာ / ဖောက်သည် ရှာရန်…"});
 Object.assign(T.en,{creator:'Creator',rShare:'Share',rDel:'Delete',rDelC:'Delete this receipt?',rDeleted:'Receipt deleted'});Object.assign(T.zh,{creator:'开单人',rShare:'分享',rDel:'删除',rDelC:'删除此收据？',rDeleted:'收据已删除'});Object.assign(T.my,{creator:'ထုတ်ပေးသူ',rShare:'မျှဝေ',rDel:'ဖျက်မည်',rDelC:'ဤပြေစာကို ဖျက်မလား?',rDeleted:'ပြေစာဖျက်ပြီး'});
 Object.assign(T.en,{plan:"Plan type"});Object.assign(T.zh,{plan:"套餐类型"});Object.assign(T.my,{plan:"ပလန်အမျိုးအစား"});
 let L=localStorage.lang||'en',cfg=JSON.parse(localStorage.cfg||'{}'),tok=null,tokExp=0,folder=null,recs=[],sel=new Set(),pend=null;
@@ -153,7 +153,7 @@ const DAY=864e5,TTL=90*DAY;
 function applyLang(){document.documentElement.lang=L;$('lang').value=L;localStorage.lang=L;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.querySelectorAll('[data-i-ph]').forEach(e=>e.placeholder=t(e.dataset.iPh));
- $('st').textContent=tok?t('online'):t('local');render()}
+ $('st').textContent=tok?t('online'):t('local');render();if(typeof renderIts==='function')renderIts()}
 function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- local DB (IndexedDB) ---------- */
@@ -257,19 +257,22 @@ async function freshNo(){for(let i=0;i<8;i++){const n=mkNo();if(await rcGet(n))c
  if(tok)try{const f=await getFolder('EZ-Hub Receipts'),j=await(await dr('/drive/v3/files?q='+encodeURIComponent(`'${f}' in parents and name='rc_${n.slice(1)}.json' and trashed=false`)+'&fields=files(id)')).json();if(j.files.length)continue}catch(e){}
  return n}throw new Error(t('rDup'))}
 async function newNo(){try{curNo=await freshNo();$('rno').textContent=curNo}catch(e){toast(e.message)}}
-const calc=()=>{const v=(+$('rqt').value||0)*(+$('rpr').value||0);$('rtot').textContent=v.toFixed(2);return v};
-async function saveRc(){const c=$('rcn').value.trim(),x=$('rtx').value.trim(),pr=+$('rpr').value;if(!x||!(pr>0))return toast(t('rNeed'));
- let r=null;for(let i=0;i<6&&!r;i++){const k={no:curNo,created:Date.now(),cust:c,creator:'EZ Hub',phone:$('rph').value.trim(),dev:$('rdv').value.trim(),txn:(($('rop').value==='Other'?'':$('rop').value)+' '+x).trim(),op:$('rop').value==='Other'?'':$('rop').value,det:x,qty:+$('rqt').value||1,price:pr,pay:$('rpm').value,total:calc()};
+const calc=()=>{const v=its.reduce((a,i)=>a+(+i.amt||0),0);$('rtot').textContent=v.toFixed(2);return v};
+async function saveRc(){
+ const items=its.filter(i=>i.phone.trim()||+i.amt>0).map(i=>({phone:i.phone.trim(),op:opName(i),plan:i.pl==='Custom…'?i.pc.trim():i.pl,det:(i.det||genDet(i)).trim(),amt:+i.amt||0}));
+ if(!items.length||items.some(i=>!i.phone||!(i.amt>0)))return toast(t('rNeed'));
+ const total=items.reduce((a,i)=>a+i.amt,0);let r=null;
+ for(let n=0;n<6&&!r;n++){const k={no:curNo,created:Date.now(),cust:$('rcn').value.trim(),creator:'EZ Hub',dev:$('rdv').value.trim(),pay:$('rpm').value,items,total,qty:1,price:total,phone:items.map(x=>x.phone).join(' '),op:items[0].op,det:items[0].det,txn:items.map(x=>(x.op+' '+x.det).trim()).join(' | ')};
   try{await rcAdd(k);r=k}catch(e){await newNo()}}
  if(!r)return toast(t('rDup'));
  if(tok)try{await pushRc(r)}catch(e){toast(t('upErr')+e.message)}
- ['rcn','rph','rdv','rtx','rpr'].forEach(i=>$(i).value='');$('rqt').value=1;calc();gen();await newNo();await loadRc();showRc(r);toast(t('rSaved'))}
+ $('rcn').value='';$('rdv').value='';its=[newIt()];renderIts();await newNo();await loadRc();showRc(r);toast(t('rSaved'))}
 const BIZ={addr:['84 Bedok North Street 4, #01-67','Singapore 460084'],hrs:'Every day • 9:00 AM — 9:00 PM',tel:'+65 8458 5828 / +65 8728 8093'};
-const rcHTML=r=>{const d=new Date(r.created),dt=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),nw=r.op!==undefined;
- const rows=[['Service / Operator:',nw?(r.op+' Top-up').trim():r.txn],['Mobile / Account:',r.phone],['Details / Plan:',nw?r.det:''],['Customer:',r.cust],['Creator:','EZ Hub'],['Device:',r.dev],['Payment:',r.pay]];
+const rcHTML=r=>{const d=new Date(r.created),dt=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ const L=r.items||[{op:r.op,phone:r.phone,det:r.det,old:r.op===undefined?r.txn:'',amt:r.total}],m=L.length>1,row=(a,b)=>b?`<div class="pr"><span>${a}</span><b>${esc(b)}</b></div>`:'';
+ const blocks=L.map((x,i)=>(m?`<div class="pi"><small>NUMBER ${i+1}</small>`:'')+row('Service / Operator:',x.old||((x.op||'')+' Top-up').trim())+row('Mobile / Account:',x.phone)+row('Details / Plan:',x.old?'':x.det)+(m?row('Amount:','$'+(+x.amt).toFixed(2)):'')+(m?'</div>':'')).join('');
  return `<div class="paper"><div class="pb">EZ-HUB</div><div class="pa">${BIZ.addr.map(esc).join('<br>')}</div><div class="ph2">${esc(BIZ.hrs)}</div><div class="pt2">Tel: ${esc(BIZ.tel)}</div><div class="dash"></div><div class="pm"><div><small>RECEIPT NO</small><b>${esc(r.no)}</b></div><div style="text-align:right"><small>DATE &amp; TIME</small><b>${dt}</b></div></div><div class="solid"></div>`
- +rows.filter(x=>x[1]).map(x=>`<div class="pr"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')
- +(r.qty>1?`<div class="pr"><span>Qty × Unit:</span><b>${r.qty} × $${(+r.price).toFixed(2)}</b></div>`:'')
+ +blocks+row('Customer:',r.cust)+row('Creator:','EZ Hub')+row('Device:',r.dev)+row('Payment:',r.pay)
  +`<div class="tb"><span>TOTAL PAID (SGD)</span><b>$${(+r.total).toFixed(2)}</b></div><div class="dash"></div><div class="pk">THANK YOU FOR YOUR BUSINESS!</div><div class="pg">Receipt Gen by @KoKoKuu • EZ-Hub Singapore</div></div>`};
 let shareFile=null;
 async function prep(r){try{if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');const c=await html2canvas($('rcpt'),{scale:2,backgroundColor:'#fff'}),b=await new Promise(o=>c.toBlob(o,'image/png'));if(cur===r)shareFile=new File([b],r.no.slice(1)+'.png',{type:'image/png'})}catch(e){}}
@@ -282,22 +285,35 @@ async function delRc(no){const r=rcs.find(x=>x.no===no);if(!r||!confirm(t('rDelC
  await tx('rc','readwrite',s=>s.delete(no));$('mRc').classList.remove('on');await loadRc();toast(t('rDeleted'))}
 async function loadRc(){rcs=(await rcAll()).sort((a,b)=>b.created-a.created);renderRc()}
 function renderRc(){const q=$('q2').value.trim().toLowerCase(),rows=rcs.filter(r=>!q||(r.no+r.cust+r.phone).toLowerCase().includes(q));
- $('rlist').innerHTML=rows.length?rows.map(r=>`<div class="it"><div class="i"><b>${esc(r.no)}</b> ${r.fid?'☁️':'📱'}<br>${esc(r.cust)} · ${(+r.total).toFixed(2)}<br><span class="mu">${new Date(r.created).toLocaleString()}</span></div><button data-r="${esc(r.no)}">${t('view')}</button><button class="d" data-x="${esc(r.no)}">🗑</button></div>`).join(''):`<p class="mu">${t('none')}</p>`}
+ $('rlist').innerHTML=rows.length?rows.map(r=>`<div class="it"><div class="i"><b>${esc(r.no)}</b> ${r.fid?'☁️':'📱'}<br>${r.items&&r.items.length>1?r.items.length+' numbers · ':''}${esc(r.cust||r.phone||'')} · ${(+r.total).toFixed(2)}<br><span class="mu">${new Date(r.created).toLocaleString()}</span></div><button data-r="${esc(r.no)}">${t('view')}</button><button class="d" data-x="${esc(r.no)}">🗑</button></div>`).join(''):`<p class="mu">${t('none')}</p>`}
 const lib=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('offline'));document.head.appendChild(e)});
 async function pdf(){try{toast('PDF…');if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(!window.jspdf)await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const c=await html2canvas($('rcpt'),{scale:2,backgroundColor:'#fff'}),w=80,h=Math.max(40,c.height*w/c.width),d=new window.jspdf.jsPDF({unit:'mm',format:[w,h]});d.addImage(c.toDataURL('image/png'),'PNG',0,0,w,c.height*w/c.width);d.save(cur.no.slice(1)+'.pdf')}catch(e){toast('PDF: '+(e.message||e)+' → '+t('print'))}}
 function tab(n){$('tabE').style.display=n?'none':'block';$('tabR').style.display=n?'block':'none';$('tE').classList.toggle('on',!n);$('tR').classList.toggle('on',!!n);localStorage.tab=n;if(n&&!curNo)newNo()}
-$('bRnd').onclick=newNo;$('bRSave').onclick=saveRc;$('rqt').oninput=calc;$('rpr').oninput=()=>{calc();gen()};$('rop').onchange=fillPlans;$('rpl').onchange=gen;$('rpc').oninput=gen;$('q2').oninput=renderRc;
+$('bRnd').onclick=newNo;$('bRSave').onclick=saveRc;$('bAddIt').onclick=()=>{its.push(newIt());renderIts()};
+$('rits').oninput=e=>{const c=e.target.closest('.itc'),f=e.target.dataset.f;if(!c||!f)return;const it=its[+c.dataset.n];it[f]=e.target.value;
+ if(f==='pc'||f==='amt'){it.det=genDet(it);c.querySelector('[data-f=det]').value=it.det}calc()};
+$('rits').onchange=e=>{const c=e.target.closest('.itc'),f=e.target.dataset.f;if(!c)return;const it=its[+c.dataset.n];
+ if(f==='op'){it.op=e.target.value;it.pl=SG[it.op][0];it.det=genDet(it);renderIts()}
+ else if(f==='pl'){it.pl=e.target.value;it.det=genDet(it);renderIts()}};
+$('rits').onclick=e=>{const d=e.target.dataset.del;if(d!==undefined){its.splice(+d,1);renderIts()}};$('q2').oninput=renderRc;
 $('rlist').onclick=e=>{const n=e.target.dataset.r,x=e.target.dataset.x;if(n)showRc(rcs.find(r=>r.no===n));if(x)delRc(x)};$('bRShare').onclick=shareRc;$('bRDel').onclick=()=>delRc(cur.no);
 $('bPrint').onclick=()=>window.print();$('bPdf').onclick=pdf;
-/* Singapore operators + plan generator */
-const SG={Singtel:['Hi','Ultimate Plan','Tourist','Top-up'],StarHub:['Prepaid','Tourist','Top-up'],M1:['Prepaid','Tourist','Top-up'],Simba:['Prepaid','TPG SIMBA Ez','Top-up'],'Circles.Life':['Plan','Top-up'],GOMO:['Plan','Top-up'],Giga:['Plan','Top-up'],MyRepublic:['Plan','Top-up'],Other:['Top-up']};
-function fillPlans(){$('rpl').innerHTML=[...SG[$('rop').value],'Custom…'].map(p=>`<option>${p}</option>`).join('');gen()}
-function gen(){const c=$('rpl').value==='Custom…';$('rpc').style.display=c?'block':'none';const p=c?$('rpc').value.trim():$('rpl').value,a=+$('rpr').value;
- $('rtx').value=[p,a>0?'$'+(a%1?a.toFixed(2):a):'',p&&p!=='Top-up'?'plan':''].filter(Boolean).join(' ')}
-$('rop').innerHTML=Object.keys(SG).map(k=>`<option>${k}</option>`).join('');fillPlans();
+/* Singapore operators + multi-number items */
+const SG={Singtel:['Hi','Ultimate Plan','Tourist','Top-up'],StarHub:['Prepaid','Tourist','Top-up'],M1:['Prepaid','Tourist','Top-up'],Simba:['Prepaid','TPG SIMBA Ez','Top-up'],'Circles.Life':['Plan','Top-up'],GOMO:['Plan','Top-up'],Giga:['Plan','Top-up'],MyRepublic:['Plan','Top-up'],'Eight Telecom':['Prepaid','Top-up'],Other:['Top-up']};
+const newIt=()=>({phone:'',op:'Singtel',pl:'Hi',pc:'',det:'',amt:''});let its=[newIt()];
+const opName=i=>i.op==='Other'?'':i.op;
+function genDet(i){const p=i.pl==='Custom…'?i.pc.trim():i.pl,a=+i.amt;return [p,a>0?'$'+(a%1?a.toFixed(2):a):'',p&&p!=='Top-up'?'plan':''].filter(Boolean).join(' ')}
+function renderIts(){$('rits').innerHTML=its.map((it,i)=>`<div class="itc" data-n="${i}"><div class="itH"><b>#${i+1}</b>${its.length>1?`<button class="d" data-del="${i}">✕</button>`:''}</div>
+ <label>${t('phone')}</label><input data-f="phone" inputmode="tel" value="${esc(it.phone)}">
+ <label>${t('op')}</label><select data-f="op">${Object.keys(SG).map(k=>`<option${k===it.op?' selected':''}>${k}</option>`).join('')}</select>
+ <label>${t('plan')}</label><select data-f="pl">${[...SG[it.op],'Custom…'].map(p=>`<option${p===it.pl?' selected':''}>${p}</option>`).join('')}</select>
+ <input data-f="pc" placeholder="Plan name" value="${esc(it.pc)}" style="display:${it.pl==='Custom…'?'block':'none'}">
+ <label>${t('txn')}</label><input data-f="det" value="${esc(it.det)}">
+ <label>${t('amt')}</label><input data-f="amt" type="number" step="0.01" inputmode="decimal" value="${esc(it.amt)}"></div>`).join('');calc()}
+renderIts();
 /* AI fill for receipts (photo is only read, never stored) */
 let aiNote='';
-async function ai(img){const prompt='Mobile top-up / money transfer receipt or screenshot. Return JSON only: {"phone": recipient/destination number or account (digits), "operator": Singapore telco (Singtel, StarHub, M1, Simba, Circles.Life, GOMO, Giga, MyRepublic) or other name, "plan": plan type shown (e.g. Hi, Ultimate Plan, Prepaid, Tourist, Top-up) or "", "amount": positive number, "datetime": "YYYY-MM-DDTHH:MM" or ""}. Unknown = "".';
+async function ai(img){const prompt='Mobile top-up / money transfer receipt or screenshot. Return JSON only: {"phone": recipient/destination number or account (digits), "operator": Singapore telco (Singtel, StarHub, M1, Simba, Circles.Life, GOMO, Giga, MyRepublic, Eight Telecom) or other name, "plan": plan type shown (e.g. Hi, Ultimate Plan, Prepaid, Tourist, Top-up) or "", "amount": positive number, "datetime": "YYYY-MM-DDTHH:MM" or ""}. Unknown = "".';
  const body=th=>JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}}]}],generationConfig:{responseMimeType:'application/json',temperature:0,...(th?{thinkingConfig:{thinkingBudget:0}}:{})}});
  const combos=[];if(localStorage.gm2)combos.push(localStorage.gm2.split('|'));
  for(const m of ['gemini-flash-lite-latest','gemini-flash-latest','gemini-3.8-flash'])for(const th of ['1','0'])if(!combos.some(c=>c[0]===m&&c[1]===th))combos.push([m,th]);
@@ -309,12 +325,13 @@ async function ai(img){const prompt='Mobile top-up / money transfer receipt or s
  throw new Error(err)}
 async function rscan(f){if(!f)return;if(!cfg.gem){toast(t('nokey'));return $('mSet').classList.add('on')}
  const el=$('rScanSt'),t0=Date.now(),iv=setInterval(()=>el.textContent=t('scanning')+' '+Math.round((Date.now()-t0)/1000)+'s '+aiNote,400);
- try{const d=await ai(await shrink(f,1000,.7));if(d.phone)$('rph').value=d.phone;
-  const od=String(d.operator||'').toLowerCase();$('rop').value=Object.keys(SG).find(k=>od.includes(k.toLowerCase()))||'Other';fillPlans();
-  if(d.plan){const p=[...$('rpl').options].find(x=>x.value.toLowerCase()===String(d.plan).toLowerCase());if(p)$('rpl').value=p.value;else{$('rpl').value='Custom…';$('rpc').value=d.plan}}
-  if(d.amount)$('rpr').value=d.amount;calc();gen();el.textContent=t('scanned')+' ('+((Date.now()-t0)/1000).toFixed(1)+'s)'}
+ try{const d=await ai(await shrink(f,1000,.7));
+  let it=its.find(x=>!x.phone&&!(+x.amt>0));if(!it){it=newIt();its.push(it)}
+  it.phone=String(d.phone||'');const od=String(d.operator||'').toLowerCase();it.op=Object.keys(SG).find(k=>od.includes(k.toLowerCase()))||'Other';it.pl=SG[it.op][0];
+  if(d.plan){const p=SG[it.op].find(x=>x.toLowerCase()===String(d.plan).toLowerCase());if(p)it.pl=p;else{it.pl='Custom…';it.pc=String(d.plan)}}
+  it.amt=d.amount?String(d.amount):'';it.det=genDet(it);renderIts();el.textContent=t('scanned')+' ('+((Date.now()-t0)/1000).toFixed(1)+'s)'}
  catch(e){el.textContent=t('scanErr')+e.message}finally{clearInterval(iv)}}
-const rh=e=>{rscan(e.target.files[0]);e.target.value=''};
+const rh=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await rscan(f)};
 $('bRCam').onclick=()=>$('rf').click();$('bRUp').onclick=()=>$('rf2').click();$('rf').onchange=rh;$('rf2').onchange=rh;
 /* ---------- wiring ---------- */
 $('lang').onchange=e=>{L=e.target.value;applyLang()};
